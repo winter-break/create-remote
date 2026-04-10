@@ -28,9 +28,6 @@ async def main():
     
     await drone.action.land()
     print("yoyoyo we landed in a new world")
-    
-if __name__ == "__main__":
-    asyncio.run(main()) # run the main
-    
+        
     
     
