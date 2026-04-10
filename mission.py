@@ -2,7 +2,7 @@ import asyncio
 
 from mavsdk import System  
 
-# from mavsdk import offboard
+from mavsdk import offboard import VelocityNedYaw
 
 async def main():
     drone = System()
@@ -21,9 +21,14 @@ async def main():
     
     await drone.action.takeoff() # take off for summer break    
     
-    await asyncio.sleep(5)
+    move_left = VelocityNedYaw(0,-5,0,0)
     
-    await drone.offboard.set_position_body(0,-5,0,0)
+    await drone.offboard.set_position_body(move_left)
+    
+    await drone.offboard.start()
+    
+    
+    await asyncio.sleep(5)
     
     
     await drone.action.land()
