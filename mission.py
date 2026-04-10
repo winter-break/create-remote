@@ -1,0 +1,30 @@
+import asyncio
+
+from mavsdk import System  
+
+# from mavsdk import offboard
+
+async def main():
+    drone = System()
+    
+    await drone.connect(system_adress = "")
+    
+    async for connection in drone.core.connection_state():## use for loop to check constantly for connections
+            if connection.is_connected:
+                print("Yup. Connected")
+                break#break from the for loop once drone is connected
+            else:
+                print("not connected")
+                continue# continue the for loop
+            
+    await drone.action.arm() # arm the drone
+    
+    await drone.action.takeoff() # take off for spring break    
+    
+    await asyncio.sleep(5)
+    
+    await drone.action.land()
+    print("yoyoyo we landed in a new world")
+    
+if __name__ == "__main__":
+    asyncio.run(main()) # run the main
