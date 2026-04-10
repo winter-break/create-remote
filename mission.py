@@ -23,6 +23,16 @@ async def main():
     
     await asyncio.sleep(5)
     
+    await drone.offboard.set_position_body(0,-5,0,0)
+    
+    try:
+        await drone.offboard.start()
+    except E as error:
+        print("there's an error")
+        await drone.action.land()
+        return
+    
+    
     await drone.action.land()
     print("yoyoyo we landed in a new world")
     
