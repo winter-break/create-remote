@@ -7,9 +7,9 @@ from mavsdk import System
 async def main():
     drone = System()
     
-    await drone.connect(system_adress = "")
+    await drone.connect(system_address = "udp://:14540")
     
-    async for connection in drone.core.connection_state():## use for loop to check constantly for connections
+    async for connection in drone.core.connection_state():#use for loop to check constantly for connections
             if connection.is_connected:
                 print("Yup. Connected")
                 break#break from the for loop once drone is connected
@@ -28,3 +28,4 @@ async def main():
     
 if __name__ == "__main__":
     asyncio.run(main()) # run the main
+    
