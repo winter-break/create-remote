@@ -19,18 +19,11 @@ async def main():
             
     await drone.action.arm() # arm the drone
     
-    await drone.action.takeoff() # take off for spring break    
+    await drone.action.takeoff() # take off for summer break    
     
     await asyncio.sleep(5)
     
     await drone.offboard.set_position_body(0,-5,0,0)
-    
-    try:
-        await drone.offboard.start()
-    except E as error:
-        print("there's an error")
-        await drone.action.land()
-        return
     
     
     await drone.action.land()
